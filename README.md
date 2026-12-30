@@ -19,9 +19,9 @@ inside OpenChamber.
 
 ## Requirements
 
-- OpenChamber with Extension support
-- Command Code CLI
-- `cmduse` (official CLI, or the Go shim in [`cmduse/`](cmduse/) for Windows)
+- [OpenChamber](https://github.com/openchamber/openchamber) with Extension support
+- [Command Code CLI](https://github.com/CommandCodeAI/command-code)
+- [`cmduse`](https://github.com/JeffreyJYZ/cmdcode-tools) (official CLI, or the Go shim in [`cmduse/`](cmduse/) for Windows)
 
 ### macOS setup
 

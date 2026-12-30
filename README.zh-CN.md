@@ -18,9 +18,9 @@
 
 ## 使用要求
 
-- 支持 Extension 的 OpenChamber
-- Command Code CLI
-- `cmduse`（官方 CLI，或 Windows 使用的 [`cmduse/`](cmduse/) Go shim）
+- 支持 Extension 的 [OpenChamber](https://github.com/openchamber/openchamber)
+- [Command Code CLI](https://github.com/CommandCodeAI/command-code)
+- [`cmduse`](https://github.com/JeffreyJYZ/cmdcode-tools)（官方 CLI，或 Windows 使用的 [`cmduse/`](cmduse/) Go shim）
 
 ### macOS 安装
 

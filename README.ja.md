@@ -18,9 +18,9 @@ OpenChamber の中で Command Code の使用量を直接確認できる、軽量
 
 ## 必要条件
 
-- Extension に対応した OpenChamber
-- Command Code CLI
-- `cmduse`（公式 CLI、または Windows 向けの [`cmduse/`](cmduse/) にある Go シム）
+- Extension に対応した [OpenChamber](https://github.com/openchamber/openchamber)
+- [Command Code CLI](https://github.com/CommandCodeAI/command-code)
+- [`cmduse`](https://github.com/JeffreyJYZ/cmdcode-tools)（公式 CLI、または Windows 向けの [`cmduse/`](cmduse/) にある Go シム）
 
 ### macOS のセットアップ
 
