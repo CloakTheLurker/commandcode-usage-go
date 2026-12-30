@@ -20,7 +20,7 @@ OpenChamber の中で Command Code の使用量を直接確認できる、軽量
 
 - Extension に対応した OpenChamber
 - Command Code CLI
-- `cmduse`
+- `cmduse`（公式 CLI、または Windows 向けの [`cmduse/`](cmduse/) にある Go シム）
 
 ### macOS のセットアップ
 
@@ -36,6 +36,24 @@ CLI が利用できることを確認します。
 cmduse -1 --json
 ```
 
+### Windows / Go シムのセットアップ
+
+上流の `cmduse` CLI には Windows 用のバイナリがありません。この fork には、
+拡張機能が使うワンショット JSON コマンドの小さな Go 実装が
+[`cmduse/`](cmduse/) に含まれています。Rust/Cargo の代わりに Go 1.22+ が必要です。
+
+```powershell
+npm i -g command-code@latest
+cmd login
+cd cmduse
+.\install.ps1
+```
+
+`install.ps1` は `cmduse.exe` を `%USERPROFILE%\.local\bin` にビルドし、`PATH`
+検出用の拡張子なし `cmduse` ハードリンクを作成し、ユーザー環境変数
+`CMDUSE_PATH` を設定します。その後 OpenChamber を再起動してください。手動
+セットアップと詳細は [`cmduse/README.md`](cmduse/README.md) を参照してください。
+
 ## インストール
 
 OpenChamber の実行に必要なビルド済みファイルはリポジトリに含まれています。
@@ -47,9 +65,12 @@ Git URL からインストールする場合、OpenChamber は拡張機能のた
 
 1. OpenChamber を開きます。
 2. **Settings → Extensions** に移動します。
-3. `https://github.com/dai1012/openchamber-commandcode-usage` を貼り付けます。
+3. `https://github.com/CloakTheLurker/commandcode-usage-go` を貼り付けます。
 4. **Add** をクリックします。
 5. local service の権限を承認します。
+
+Windows では、パネルを開く前に上記の [`cmduse/`](cmduse/) セットアップを
+実行してください。
 
 ## 仕組み
 
@@ -67,7 +88,9 @@ cmduse -1 --json
 
 ## プライバシー / セキュリティ
 
-- 拡張機能は `~/.commandcode/auth.json` を読み取りません。
+- 拡張機能は `~/.commandcode/auth.json` を読み取りません。（[`cmduse/`](cmduse/)
+  のオプションの Go シムは同じ usage API を照会するためローカルの Command Code
+  認証ファイルを読み取りますが、拡張機能自体はアクセスしません。）
 - Command Code API key を保存しません。
 - usage データはローカルの `cmduse -1 --json` コマンドからのみ取得します。
 - local service は localhost（`127.0.0.1`）だけで待ち受けます。
@@ -78,11 +101,12 @@ cmduse -1 --json
 
 検証済み：
 
-- macOS Apple Silicon
+- macOS Apple Silicon（公式 `cmduse`）
+- Windows（[`cmduse/`](cmduse/) の Go シムを使用）
 - OpenChamber 1.24.x
 
 その他のプラットフォームは、`cmduse` が `PATH` にあるか `CMDUSE_PATH` で設定されて
-いれば動作する可能性がありますが、検証済みとはしていません。
+いれば動作する可能性があります。
 
 ## 開発
 

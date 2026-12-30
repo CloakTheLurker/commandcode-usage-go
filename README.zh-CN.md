@@ -20,7 +20,7 @@
 
 - 支持 Extension 的 OpenChamber
 - Command Code CLI
-- `cmduse`
+- `cmduse`（官方 CLI，或 Windows 使用的 [`cmduse/`](cmduse/) Go shim）
 
 ### macOS 安装
 
@@ -36,6 +36,23 @@ brew install JeffreyJYZ/tap/cmduse
 cmduse -1 --json
 ```
 
+### Windows / Go shim 安装
+
+上游 `cmduse` CLI 没有 Windows 二进制文件。此 fork 在 [`cmduse/`](cmduse/) 中
+提供了一个小型 Go 实现，用于执行扩展所需的一次性 JSON 命令。它需要 Go 1.22+，
+不需要 Rust/Cargo：
+
+```powershell
+npm i -g command-code@latest
+cmd login
+cd cmduse
+.\install.ps1
+```
+
+`install.ps1` 会将 `cmduse.exe` 构建到 `%USERPROFILE%\.local\bin`，创建一个不带
+扩展名的 `cmduse` 硬链接以供 `PATH` 查找，并设置用户环境变量 `CMDUSE_PATH`。
+之后请重启 OpenChamber。手动设置和详情请参阅 [`cmduse/README.md`](cmduse/README.md)。
+
 ## 安装
 
 仓库中已经包含 OpenChamber 运行所需的构建文件。通过 Git URL 安装时，
@@ -46,9 +63,11 @@ OpenChamber 不会替扩展执行 `npm install` 或构建 TypeScript，因此仓
 
 1. 打开 OpenChamber。
 2. 进入 **Settings → Extensions**。
-3. 粘贴 `https://github.com/dai1012/openchamber-commandcode-usage`。
+3. 粘贴 `https://github.com/CloakTheLurker/commandcode-usage-go`。
 4. 点击 **Add**。
 5. 批准 local service 权限。
+
+在 Windows 上，打开面板前请先运行上面的 [`cmduse/`](cmduse/) 安装步骤。
 
 ## 工作原理
 
@@ -65,7 +84,9 @@ cmduse -1 --json
 
 ## 隐私 / 安全
 
-- 扩展不会读取 `~/.commandcode/auth.json`。
+- 扩展不会读取 `~/.commandcode/auth.json`。（[`cmduse/`](cmduse/) 中可选的
+  Go shim 会读取本机的 Command Code 凭据文件以查询同一个 usage API；扩展本身
+  不会访问该文件。）
 - 扩展不会保存 Command Code API key。
 - usage 数据仅来自本机的 `cmduse -1 --json` 命令。
 - local service 仅监听 localhost（`127.0.0.1`）。
@@ -76,11 +97,11 @@ cmduse -1 --json
 
 已验证：
 
-- macOS Apple Silicon
+- macOS Apple Silicon（官方 `cmduse`）
+- Windows（使用 [`cmduse/`](cmduse/) 中的 Go shim）
 - OpenChamber 1.24.x
 
-其他平台在 `cmduse` 位于 `PATH` 中，或通过 `CMDUSE_PATH` 配置时，理论上可能可用；
-但目前不宣称已验证。
+其他平台在 `cmduse` 位于 `PATH` 中，或通过 `CMDUSE_PATH` 配置时可能可用。
 
 ## 开发
 
