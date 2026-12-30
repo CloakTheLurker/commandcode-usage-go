@@ -28,12 +28,13 @@ if (-not (Test-Path -LiteralPath $exePath)) {
 }
 
 $linkPath = Join-Path $binDir 'cmduse'
-if (-not (Test-Path -LiteralPath $linkPath)) {
-    try {
-        New-Item -ItemType HardLink -Path $linkPath -Target $exePath | Out-Null
-    } catch {
-        Copy-Item -LiteralPath $exePath -Destination $linkPath -Force
-    }
+if (Test-Path -LiteralPath $linkPath) {
+    Remove-Item -LiteralPath $linkPath -Force
+}
+try {
+    New-Item -ItemType HardLink -Path $linkPath -Target $exePath | Out-Null
+} catch {
+    Copy-Item -LiteralPath $exePath -Destination $linkPath -Force
 }
 
 [Environment]::SetEnvironmentVariable('CMDUSE_PATH', $exePath, 'User')

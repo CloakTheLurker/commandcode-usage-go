@@ -263,7 +263,14 @@ func mapWindow(w *window) *outWindow {
 	if w == nil {
 		return nil
 	}
-	return &outWindow{Used: w.Used, Cap: w.Cap, Exceeded: w.Exceeded, ResetAt: plausibleReset(w.ResetAt)}
+	resetAt := plausibleReset(w.ResetAt)
+	if resetAt == nil {
+		// A window object without a reset instant makes the OpenChamber panel
+		// reject the whole payload; emit null so it shows the meter as
+		// unavailable (the API returns resetAt 0 before a window starts).
+		return nil
+	}
+	return &outWindow{Used: w.Used, Cap: w.Cap, Exceeded: w.Exceeded, ResetAt: resetAt}
 }
 
 func val(p *float64) float64 {
