@@ -21,7 +21,7 @@ inside OpenChamber.
 
 - OpenChamber with Extension support
 - Command Code CLI
-- `cmduse`
+- `cmduse` (official CLI, or the Go shim in [`cmduse/`](cmduse/) for Windows)
 
 ### macOS setup
 
@@ -37,6 +37,24 @@ Verify the CLI installation:
 cmduse -1 --json
 ```
 
+### Windows / Go shim setup
+
+The upstream `cmduse` CLI has no Windows binary. This fork includes a small Go
+implementation of the extension's one-shot JSON command in [`cmduse/`](cmduse/).
+It needs Go 1.22+ instead of Rust/Cargo:
+
+```powershell
+npm i -g command-code@latest
+cmd login
+cd cmduse
+.\install.ps1
+```
+
+`install.ps1` builds `cmduse.exe` into `%USERPROFILE%\.local\bin`, creates an
+extensionless `cmduse` hardlink for `PATH` discovery, and sets the user
+environment variable `CMDUSE_PATH`. Restart OpenChamber afterwards. See
+[`cmduse/README.md`](cmduse/README.md) for manual setup and details.
+
 ## Installation
 
 The repository includes the generated files required by OpenChamber. Git URL
@@ -47,9 +65,11 @@ so `panel/main.js` and `service/main.js` are committed.
 
 1. Open OpenChamber.
 2. Go to **Settings → Extensions**.
-3. Paste `https://github.com/dai1012/openchamber-commandcode-usage`.
+3. Paste `https://github.com/CloakTheLurker/commandcode-usage-go`.
 4. Click **Add**.
 5. Approve the local service permission.
+
+On Windows, run the [`cmduse/`](cmduse/) setup above before opening the panel.
 
 ## How it works
 
@@ -67,7 +87,9 @@ parsed JSON response to the panel.
 
 ## Privacy / Security
 
-- The extension does not read `~/.commandcode/auth.json`.
+- The extension does not read `~/.commandcode/auth.json`. (The optional Go shim
+  in [`cmduse/`](cmduse/) reads the local Command Code credential file to query
+  the same usage API; the extension itself does not access it.)
 - The extension does not store a Command Code API key.
 - Usage data comes only from the local `cmduse -1 --json` command.
 - The local service listens only on localhost (`127.0.0.1`).
@@ -78,11 +100,12 @@ parsed JSON response to the panel.
 
 Verified:
 
-- macOS Apple Silicon
+- macOS Apple Silicon (official `cmduse`)
+- Windows with the Go shim in [`cmduse/`](cmduse/)
 - OpenChamber 1.24.x
 
 Other platforms may work when `cmduse` is available on `PATH` or configured
-through `CMDUSE_PATH`, but they are not claimed as verified here.
+through `CMDUSE_PATH`.
 
 ## Development
 

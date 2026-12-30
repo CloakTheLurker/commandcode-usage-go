@@ -6,11 +6,11 @@
   "private": true,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dai1012/openchamber-commandcode-usage.git"
+    "url": "git+https://github.com/CloakTheLurker/commandcode-usage-go.git"
   },
-  "homepage": "https://github.com/dai1012/openchamber-commandcode-usage#readme",
+  "homepage": "https://github.com/CloakTheLurker/commandcode-usage-go#readme",
   "bugs": {
-    "url": "https://github.com/dai1012/openchamber-commandcode-usage/issues"
+    "url": "https://github.com/CloakTheLurker/commandcode-usage-go/issues"
   },
   "type": "module",
   "scripts": {
